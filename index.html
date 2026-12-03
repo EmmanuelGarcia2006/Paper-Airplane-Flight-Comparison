@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper Airplane Flight Comparison</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --dart: #2563eb;
+      --cruiser: #0d9488;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: white;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    header p { max-width: 650px; margin: 0 auto; opacity: 0.9; }
+    main { max-width: 1000px; margin: -2rem auto 3rem; padding: 0 1.25rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi {
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--dart);
+    }
+    .kpi.cruiser { border-top-color: var(--cruiser); }
+    .kpi span { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .kpi strong { display: block; font-size: 1.8rem; margin: 0.25rem 0; }
+    .card {
+      background: var(--card);
+      padding: 1.75rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+    h2 { font-size: 1.35rem; margin-bottom: 1rem; color: #0f172a; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .caption { text-align: center; font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { padding: 0.75rem; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .highlight {
+      background: #eff6ff;
+      border-left: 4px solid var(--dart);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding-bottom: 2rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>✈️ Paper Airplane Flight Comparison</h1>
+  <p>An experimental aerodynamics comparison evaluating distance and flight consistency across 20 trials between The Dart and The Classic Cruiser.</p>
+</header>
+
+<main>
+  <!-- Key Metric Cards -->
+  <section class="kpi-grid">
+    <div class="kpi">
+      <span>Dart Avg Distance</span>
+      <strong>32.30 ft</strong>
+      <small>Winner for max distance (+36%)</small>
+    </div>
+    <div class="kpi">
+      <span>Dart Std Deviation</span>
+      <strong>7.22 ft</strong>
+      <small>Range: 19.0 – 41.0 ft</small>
+    </div>
+    <div class="kpi cruiser">
+      <span>Cruiser Avg Distance</span>
+      <strong>23.75 ft</strong>
+      <small>8.55 ft behind the Dart</small>
+    </div>
+    <div class="kpi cruiser">
+      <span>Cruiser Std Deviation</span>
+      <strong>1.51 ft</strong>
+      <small>Winner for consistency</small>
+    </div>
+  </section>
+
+  <!-- Interactive Chart -->
+  <section class="card">
+    <h2>Flight Distance Across All 10 Trials (ft)</h2>
+    <canvas id="flightChart" height="110"></canvas>
+  </section>
+
+  <!-- Airplane Photos -->
+  <section class="card">
+    <h2>Airplane Construction</h2>
+    <div class="two-col">
+      <div>
+        <img src="dart_folding.png" alt="Design A: The Dart" />
+        <p class="caption"><strong>Design A: The Dart</strong> — Narrow-wing design built for speed and distance.</p>
+      </div>
+      <div>
+        <img src="cruiser_folding.png" alt="Design B: The Classic Cruiser" />
+        <p class="caption"><strong>Design B: The Classic Cruiser</strong> — Wide-body design built for stability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data & Excel Proof -->
+  <section class="card">
+    <h2>Statistical Summary & Raw Data</h2>
+    <div class="two-col">
+      <div>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Dart</th><th>Cruiser</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Trials</td><td>10</td><td>10</td></tr>
+            <tr><td>Average Distance</td><td><strong>32.30 ft</strong></td><td>23.75 ft</td></tr>
+            <tr><td>Std Deviation (s)</td><td>7.22 ft</td><td><strong>1.51 ft</strong></td></tr>
+            <tr><td>Maximum</td><td>41.0 ft</td><td>26.0 ft</td></tr>
+            <tr><td>Minimum</td><td>19.0 ft</td><td>21.5 ft</td></tr>
+            <tr><td>Range</td><td>22.0 ft</td><td>4.5 ft</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <img src="excel_measurements.png" alt="Excel Flight Measurements" />
+        <p class="caption">Original recorded measurements in Microsoft Excel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="card">
+    <h2>Conclusion & Takeaway</h2>
+    <p>Different paper airplane designs create clear aerodynamic trade-offs. <strong>The Dart</strong> traveled <strong>36% farther</strong> on average (8.55 ft more), making it ideal for maximum distance. <strong>The Classic Cruiser</strong> achieved nearly five times less variation (1.51 ft vs. 7.22 ft standard deviation), making it the superior choice for predictable, repeatable flights.</p>
+    <div class="highlight">
+      <strong>Experimental Specs:</strong> Tested with 8.5 × 11 in letter paper across 20 total trials in an open testing area. Standard deviations calculated using the sample formula (<em>s</em>).
+    </div>
+  </section>
+</main>
+
+<footer>
+  Built by Emmanuel Garcia • Hosted on GitHub Pages
+</footer>
+
+<script>
+  const ctx = document.getElementById('flightChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Trial 1','Trial 2','Trial 3','Trial 4','Trial 5','Trial 6','Trial 7','Trial 8','Trial 9','Trial 10'],
+      datasets: [
+        {
+          label: 'Design A: Dart (ft)',
+          data: [28.5, 34, 19, 38.5, 31, 41, 22.5, 36.5, 33, 39],
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.1)',
+          borderWidth: 3,
+          tension: 0.25,
+          fill: true
+        },
+        {
+          label: 'Design B: Classic Cruiser (ft)',
+          data: [22, 24.5, 23, 25.5, 21.5, 26, 24, 23.5, 25, 22.5],
+          borderColor: '#0d9488',
+          backgroundColor: 'rgba(13, 148, 136, 0.1)',
+          borderWidth: 3,
+          tension: 0.25,
+          fill: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'top' } },
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: 'Distance (feet)' } }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
