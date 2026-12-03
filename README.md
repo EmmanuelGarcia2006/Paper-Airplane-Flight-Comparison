@@ -40,7 +40,8 @@ Each airplane was tested 10 times, for a total of 20 flight trials.
 
 | Design A: The Dart | Design B: The Classic Cruiser |
 | :---: | :---: |
-| ![Folding steps for Design A: The Dart](images/dart_folding.png) | ![Folding steps for Design B: The Classic Cruiser](images/cruiser_folding.png) |
+| ![Folding steps for Design A: The Dart](dart_folding.png) | ![Folding steps for Design B: The Classic Cruiser](cruiser_folding.png) |
+
 
 ## 4. Experimental Data
 
@@ -59,7 +60,7 @@ Each airplane was tested 10 times, for a total of 20 flight trials.
 
 ### Excel Data Sheet
 
-![Screenshot of recorded flight measurements in Excel](images/excel_measurements.png)
+![Screenshot of recorded flight measurements in Excel](excel_measurements.png)
 
 ## 5. Statistical Results
 
